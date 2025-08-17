@@ -1,0 +1,17 @@
+id: generic-exposed-git-config
+info:
+  name: Exposed .git/config
+  author: randedet.co
+  severity: medium
+  tags: exposure,git,generic
+  classification:
+    cwe-id: CWE-200
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/config"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "[core]"

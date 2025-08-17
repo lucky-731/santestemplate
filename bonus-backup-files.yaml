@@ -1,0 +1,18 @@
+id: generic-exposed-backup-files
+info:
+  name: Exposed Backup Files (.bak, ~, .old)
+  author: randedet.co
+  severity: medium
+  tags: exposure,backup,generic
+  classification:
+    cwe-id: CWE-530
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/index.php.bak"
+      - "{{BaseURL}}/index.html~"
+      - "{{BaseURL}}/config.php.old"
+    stop-at-first-match: true
+    matchers:
+      - type: status
+        status: [200]

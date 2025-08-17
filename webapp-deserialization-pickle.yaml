@@ -1,0 +1,22 @@
+id: portal-insecure-deserialization-pickle
+info:
+  name: Insecure Deserialization (Python pickle) via /deserialization
+  author: randedet.co
+  severity: high
+  description: |
+    Endpoint /deserialization melakukan pickle.loads() atas input user setelah base64 decode.
+    Payload aman digunakan untuk memverifikasi bahwa data ter-unpickle di sisi server.
+  tags: deserialization,pickle,portal,custom
+  classification:
+    cwe-id: CWE-502
+  reference:
+    - https://owasp.org/www-community/vulnerabilities/Deserialization_of_untrusted_data
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/deserialization?data=gAJYCwAAAE5VQ0xFSV9URVNUcQAu"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "NUCLEI_TEST"

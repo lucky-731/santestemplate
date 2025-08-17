@@ -1,0 +1,27 @@
+id: portal-sqli-login-error
+info:
+  name: SQLi Error-Based via /login
+  author: randedet.co
+  severity: high
+  description: |
+    Endpoint /login menggunakan query string format tanpa parameter binding; injeksi sederhana pada field username
+    memicu error database yang ter-echo ke response.
+  tags: sqli,auth,portal,custom
+  classification:
+    cwe-id: CWE-89
+  reference:
+    - https://owasp.org/www-community/attacks/SQL_Injection
+http:
+  - method: POST
+    path:
+      - "{{BaseURL}}/login"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+    body: "username=%27&password=a"
+    redirects: true
+    max-redirects: 2
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "Error database:"

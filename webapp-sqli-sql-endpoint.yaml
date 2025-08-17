@@ -1,0 +1,28 @@
+id: portal-sqli-sql-endpoint
+info:
+  name: SQLi Error-Based via /sql (SQLite)
+  author: randedet.co
+  severity: high
+  description: |
+    Endpoint /sql membangun query dengan menggabungkan input langsung ke SQL sehingga bisa memicu
+    error-based SQLi saat karakter kutip disisipkan.
+  tags: sqli,sqlite,portal,custom
+  classification:
+    cwe-id: CWE-89
+  reference:
+    - https://owasp.org/www-community/attacks/SQL_Injection
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/sql?id=1%27"
+    redirects: true
+    max-redirects: 2
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "Error Database:"
+      - type: status
+        status:
+          - 200
+    matchers-condition: and

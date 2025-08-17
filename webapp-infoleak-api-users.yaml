@@ -1,0 +1,23 @@
+id: portal-info-leak-api-users
+info:
+  name: Information Disclosure via /api/users
+  author: randedet.co
+  severity: medium
+  description: |
+    Endpoint /api/users mengembalikan daftar pengguna lengkap tanpa autentikasi.
+  tags: info-leak,api,portal,custom
+  classification:
+    cwe-id: CWE-200
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/users"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"username"'
+          - '"email"'
+      - type: status
+        status: [200]
+    matchers-condition: and

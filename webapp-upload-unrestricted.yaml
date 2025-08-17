@@ -1,0 +1,33 @@
+id: portal-unrestricted-file-upload
+info:
+  name: Unrestricted File Upload via /file_upload
+  author: randedet.co
+  severity: medium
+  description: |
+    Endpoint /file_upload menerima upload file tanpa validasi ekstensi/MIME yang kuat
+    dan mengembalikan pesan sukses berisi nama file.
+  tags: upload,exposure,portal,custom
+  classification:
+    cwe-id: CWE-434
+  reference:
+    - https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload
+http:
+  - raw:
+      - |
+        POST /file_upload HTTP/1.1
+        Host: {{Hostname}}
+        Accept: */*
+        Connection: close
+        Content-Type: multipart/form-data; boundary=---------------------------735323031399963166993862150
+
+        -----------------------------735323031399963166993862150
+        Content-Disposition: form-data; name="file"; filename="nuclei-test.txt"
+        Content-Type: text/plain
+
+        nuclei-upload-test
+        -----------------------------735323031399963166993862150--
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "berhasil diupload"

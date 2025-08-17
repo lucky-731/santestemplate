@@ -1,0 +1,19 @@
+id: generic-exposed-dotenv
+info:
+  name: Exposed .env file
+  author: randedet.co
+  severity: high
+  tags: exposure,env,generic
+  classification:
+    cwe-id: CWE-200
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "SECRET"
+          - "PASSWORD"
+    matchers-condition: or

